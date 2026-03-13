@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWS Cloud Club - Başvuru Formu / Application Form</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2d1b69 0%, #1e3a8a 50%, #0891b2 100%);
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '✦';
+            position: absolute;
+            top: 20px;
+            left: 30px;
+            font-size: 24px;
+            color: rgba(255, 255, 255, 0.3);
+            animation: sparkle 3s infinite;
+        }
+
+        .header::after {
+            content: '✦';
+            position: absolute;
+            bottom: 20px;
+            right: 30px;
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.3);
+            animation: sparkle 3s infinite 1.5s;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        .logo-container {
+            margin-bottom: 20px;
+        }
+
+        .logo-container img {
+            max-width: 300px;
+            width: 100%;
+            height: auto;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+        }
+
+        .header h1 {
+            color: white;
+            font-size: 28px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 16px;
+        }
+
+        .language-toggle {
+            margin: 20px 30px;
+            text-align: center;
+        }
+
+        .language-btn {
+            background: linear-gradient(135deg, #2d1b69 0%, #0891b2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            margin: 0 10px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .language-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .language-btn.active {
+            background: linear-gradient(135deg, #0891b2 0%, #2d1b69 100%);
+            box-shadow: 0 6px 20px rgba(8, 145, 178, 0.4);
+        }
+
+        .form-container {
+            padding: 40px 30px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #1a1a2e;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .required {
+            color: #dc2626;
+            margin-left: 4px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="url"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            background: white;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #0891b2;
+            box-shadow: 0 0 0 3px rgba(8, 145, 178, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .checkbox-group {
+            margin-top: 10px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 12px;
+            padding: 12px;
+            border-radius: 8px;
+            transition: background 0.2s ease;
+        }
+
+        .checkbox-item:hover {
+            background: #f3f4f6;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 12px;
+            margin-top: 2px;
+            cursor: pointer;
+            accent-color: #0891b2;
+        }
+
+        .checkbox-item label {
+            margin: 0;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #2d1b69 0%, #0891b2 100%);
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(8, 145, 178, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(8, 145, 178, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .lang-content {
+            display: none;
+        }
+
+        .lang-content.active {
+            display: block;
+        }
+
+        .info-text {
+            background: linear-gradient(135deg, #eff6ff 0%, #e0f2fe 100%);
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border-left: 4px solid #0891b2;
+            font-size: 14px;
+            color: #1e3a8a;
+        }
+
+        .aws-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff9900 0%, #ff6600 100%);
+            color: white;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 30px 20px;
+            }
+
+            .header h1 {
+                font-size: 22px;
+            }
+
+            .header p {
+                font-size: 14px;
+            }
+
+            .form-container {
+                padding: 30px 20px;
+            }
+
+            .language-btn {
+                padding: 10px 20px;
+                font-size: 14px;
+                margin: 5px;
+            }
+
+            .logo-container img {
+                max-width: 250px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                border-radius: 15px;
+            }
+
+            .header h1 {
+                font-size: 20px;
+            }
+
+            .submit-btn {
+                font-size: 16px;
+                padding: 14px 30px;
+            }
+        }
+
+        .success-message {
+            display: none;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            margin-top: 20px;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            
+            <h1>AWS Cloud Club</h1>
+            <p>Istanbul Okan University</p>
+            <div class="aws-badge">Powered by AWS</div>
+        </div>
+
+        <div class="language-toggle">
+            <button class="language-btn active" onclick="switchLanguage('tr')">🇹🇷 Türkçe</button>
+            <button class="language-btn" onclick="switchLanguage('en')">🇬🇧 English</button>
+        </div>
+
+        <!-- TÜRKÇE FORM -->
+        <div class="form-container lang-content active" id="tr-content">
+            <div class="info-text">
+                <strong>✨ Hoş geldiniz!</strong> AWS Cloud Club'a katılmak için aşağıdaki formu eksiksiz doldurunuz. Başvurunuz değerlendirildikten sonra size geri dönüş yapılacaktır.
+            </div>
+
+            <form id="application-form-tr">
+                <div class="form-group">
+                    <label>Adınız / Soyadınız <span class="required">*</span></label>
+                    <input type="text" name="fullname" required placeholder="Örn: Ahmet Yılmaz">
+                </div>
+
+                <div class="form-group">
+                    <label>Bölümünüz / Sınıfınız <span class="required">*</span></label>
+                    <input type="text" name="department" required placeholder="Örn: Bilgisayar Mühendisliği / 2. Sınıf">
+                </div>
+
+                <div class="form-group">
+                    <label>E-posta Adresiniz <span class="required">*</span></label>
+                    <input type="email" name="email" required placeholder="ornek@okan.edu.tr">
+                </div>
+
+                <div class="form-group">
+                    <label>Telefon Numaranız <span class="required">*</span></label>
+                    <input type="tel" name="phone" required placeholder="+90 555 123 45 67">
+                </div>
+
+                <div class="form-group">
+                    <label>LinkedIn Profil Linki <span class="required">*</span></label>
+                    <input type="url" name="linkedin" required placeholder="https://linkedin.com/in/kullaniciadi">
+                </div>
+
+                <div class="form-group">
+                    <label>GitHub Hesap Linki (Opsiyonel)</label>
+                    <input type="url" name="github" placeholder="https://github.com/kullaniciadi">
+                </div>
+
+                <div class="form-group">
+                    <label>Kendinizi Kısaca Tanıtabilir misiniz? <span class="required">*</span></label>
+                    <textarea name="introduction" required placeholder="İlgi alanlarınız, hobiler, yetenekleriniz hakkında bilgi veriniz..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>AWS Cloud Club'a Neden Katılmak İstiyorsunuz? <span class="required">*</span></label>
+                    <textarea name="motivation" required placeholder="Motivasyonunuzu ve hedeflerinizi paylaşınız..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Bu Kulüpten Beklentiniz Nedir? <span class="required">*</span></label>
+                    <textarea name="expectations" required placeholder="Kulüpten neler öğrenmek ve kazanmak istiyorsunuz?"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Daha Önce Herhangi Bir Topluluk, Kulüp veya Projede Yer Aldınız mı? <span class="required">*</span></label>
+                    <textarea name="experience" required placeholder="Deneyimlerinizi paylaşınız veya 'Hayır, daha önce yer almadım' yazınız..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Seçilmeniz Halinde Kulüp İçinde Hangi Ekipte Yer Almak İstersiniz? <span class="required">*</span></label>
+                    <p style="font-size: 14px; color: #666; margin-bottom: 10px;">Birden fazla seçenek işaretleyebilirsiniz.</p>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="team1-tr" name="teams" value="organization">
+                            <label for="team1-tr"> Organizasyon Ekibi (Etkinlik planlama ve yürütme)</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="team2-tr" name="teams" value="sponsorship">
+                            <label for="team2-tr"> Sponsorluk ve İş Birlikleri Ekibi (Şirket iletişimi, sponsorluk görüşmeleri)</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="team3-tr" name="teams" value="socialmedia">
+                            <label for="team3-tr"> Sosyal Medya ve Tasarım Ekibi (İçerik üretimi, afiş ve paylaşımlar)</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="team4-tr" name="teams" value="technical">
+                            <label for="team4-tr"> Teknik İçerik Ekibi (Workshop, eğitim ve teknik içerik hazırlama)</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="team5-tr" name="teams" value="research">
+                            <label for="team5-tr"> Araştırma ve Proje Ekibi (Kulüp içi teknik projeler ve çalışmalar)</label>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn"> Başvuruyu Gönder</button>
+            </form>
+
+            <div class="success-message" id="success-tr">
+                <h3> Başvurunuz Başarıyla Gönderildi!</h3>
+                <p>En kısa sürede sizinle iletişime geçeceğiz. Teşekkür ederiz!</p>
+            </div>
+        </div>
+
+        <!-- ENGLISH FORM -->
+        <div class="form-container lang-content" id="en-content">
+            <div class="info-text">
+                <strong>✨ Welcome!</strong> Please fill out the form below completely to join AWS Cloud Club. You will be contacted after your application is reviewed.
+            </div>
+
+            <form id="application-form-en">
+                <div class="form-group">
+                    <label>Full Name <span class="required">*</span></label>
+                    <input type="text" name="fullname" required placeholder="e.g., John Doe">
+                </div>
+
+                <div class="form-group">
+                    <label>Department / Year <span class="required">*</span></label>
+                    <input type="text" name="department" required placeholder="e.g., Computer Engineering / 2nd Year">
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address <span class="required">*</span></label>
+                    <input type="email" name="email" required placeholder="example@okan.edu.tr">
+                </div>
+
+                <div class="form-group">
+                    <label>Phone Number <span class="required">*</span></label>
+                    <input type="tel" name="phone" required placeholder="+90 555 123 45 67">
+                </div>
+
+                <div class="form-group">
+                    <label>LinkedIn Profile Link <span class="required">*</span></label>
+                    <input type="url" name="linkedin" required placeholder="https://linkedin.com/in/username">
+                </div>
+
+                <div class="form-group">
+                    <label>GitHub Account Link (Optional)</label>
+                    <input type="url" name="github" placeholder="https://github.com/username">
+                </div>
+
+                <div class="form-group">
+                    <label>Can You Briefly Introduce Yourself? <span class="required">*</span></label>
+                    <textarea name="introduction" required placeholder="Share your interests, hobbies, and skills..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Why Do You Want to Join AWS Cloud Club? <span class="required">*</span></label>
+                    <textarea name="motivation" required placeholder="Share your motivation and goals..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>What Are Your Expectations from This Club? <span class="required">*</span></label>
+                    <textarea name="expectations" required placeholder="What do you want to learn and gain from the club?"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Have You Been Part of Any Community, Club, or Project Before? <span class="required">*</span></label>
+                    <textarea name="experience" required placeholder="Share your experiences or write 'No, I have not participated before'..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Which Team Would You Like to Join if Selected? <span class="required">*</span></label>
+                    <p style="font-size: 14px; color: #666; margin-bottom: 10px;">You can select multiple options.</p>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="team1-en" name="teams" value="organization">
+                            <label for="team1-en"> Organization Team (Event planning and execution)</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="team2-en" name="teams" value="sponsorship">
+                            <label for="team2-en"> Sponsorship and Partnership Team (Company communication, sponsorship negotiations)</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="team3-en" name="teams" value="socialmedia">
+                            <label for="team3-en"> Social Media and Design Team (Content creation, posters, and posts)</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="team4-en" name="teams" value="technical">
+                            <label for="team4-en"> Technical Content Team (Workshops, training, and technical content preparation)</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="team5-en" name="teams" value="research">
+                            <label for="team5-en"> Research and Project Team (In-club technical projects and studies)</label>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn"> Submit Application</button>
+            </form>
+
+            <div class="success-message" id="success-en">
+                <h3> Your Application Has Been Submitted Successfully!</h3>
+                <p>We will contact you as soon as possible. Thank you!</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function switchLanguage(lang) {
+            // Hide all language content
+            document.querySelectorAll('.lang-content').forEach(el => {
+                el.classList.remove('active');
+            });
+            
+            // Remove active from all buttons
+            document.querySelectorAll('.language-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Show selected language content
+            document.getElementById(lang + '-content').classList.add('active');
+            
+            // Activate selected button
+            event.target.classList.add('active');
+        }
+
+        // Form submission handlers
+        document.getElementById('application-form-tr').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Check if at least one team is selected
+            const checkedTeams = document.querySelectorAll('#application-form-tr input[name="teams"]:checked');
+            if (checkedTeams.length === 0) {
+                alert('Lütfen en az bir ekip seçiniz!');
+                return;
+            }
+            
+            // Here you would normally send the form data to your backend
+            console.log('Form submitted (TR)');
+            
+            // Show success message
+            this.style.display = 'none';
+            document.getElementById('success-tr').style.display = 'block';
+            
+            // Scroll to success message
+            document.getElementById('success-tr').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        document.getElementById('application-form-en').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Check if at least one team is selected
+            const checkedTeams = document.querySelectorAll('#application-form-en input[name="teams"]:checked');
+            if (checkedTeams.length === 0) {
+                alert('Please select at least one team!');
+                return;
+            }
+            
+            // Here you would normally send the form data to your backend
+            console.log('Form submitted (EN)');
+            
+            // Show success message
+            this.style.display = 'none';
+            document.getElementById('success-en').style.display = 'block';
+            
+            // Scroll to success message
+            document.getElementById('success-en').scrollIntoView({ behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
